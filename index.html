@@ -1,0 +1,299 @@
+<!-- Mumbai Interactive Digital City Guide
+     Single-file HTML project that demonstrates nearly all HTML5 features.
+     Replace image paths in the `images/` folder with actual photos of Mumbai.
+     Save this as `mumbai_guide.html` and open in a browser.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mumbai Interactive Digital City Guide — tourist spots, food, transport, events and contact info.">
+  <meta name="keywords" content="Mumbai, travel, guide, tourist, restaurants, events">
+  <meta name="author" content="Your Name">
+  <title>Mumbai — Interactive Digital City Guide</title>
+  <style>
+    /* Simple, clean CSS inside the single file so it's purely HTML+CSS */
+    :root{font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    body{margin:0;line-height:1.5;color:#111;background:#f7f7f9}
+    header, nav, main, footer, section{display:block}
+    header{background:linear-gradient(90deg,#0b4f6c,#0f8a5f);color:#fff;padding:1.25rem}
+    .container{max-width:1000px;margin:0 auto;padding:1rem}
+    nav{background:#fff;border-bottom:1px solid #e4e4e7}
+    .nav-inner{display:flex;gap:1rem;align-items:center;justify-content:space-between}
+    .logo{font-weight:700}
+    .menu{display:flex;gap:.5rem}
+    .menu a{padding:.6rem .75rem;text-decoration:none;color:#0b3b4a;border-radius:6px}
+    .menu a:focus,.menu a:hover{background:#eef6f2}
+    .hero{display:flex;gap:1rem;align-items:center}
+    .hero img{max-width:200px;border-radius:10px;object-fit:cover}
+    section{padding:1.25rem 0}
+    h2{margin-top:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:1px solid #ddd;padding:.5rem;text-align:left}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem}
+    figure{margin:0}
+    img.responsive{width:100%;height:auto;display:block}
+    .card{background:#fff;border-radius:10px;padding:1rem;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+    footer{background:#0b4f6c;color:#fff;padding:1rem;text-align:center}
+    /* Small responsive tweaks */
+    @media (max-width:600px){.nav-inner{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="container nav-inner">
+      <div class="logo">Mumbai IDC</div>
+      <div class="tagline">Your pocket-sized guide to Maximum City</div>
+    </div>
+  </header>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <div class="menu" role="menubar">
+        <a href="#home" role="menuitem">Home</a>
+        <a href="#places" role="menuitem">Tourist Places</a>
+        <a href="#restaurants" role="menuitem">Restaurants</a>
+        <a href="#map" role="menuitem">Map</a>
+        <a href="#events" role="menuitem">Events</a>
+        <a href="#gallery" role="menuitem">Gallery</a>
+        <a href="#transport" role="menuitem">Transport</a>
+        <a href="#contact" role="menuitem">Contact</a>
+        <a href="#about" role="menuitem">About</a>
+      </div>
+      <div aria-hidden="true"> </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="home" class="card" aria-labelledby="home-heading">
+      <h1 id="home-heading">Welcome to Mumbai — Interactive City Guide</h1>
+      <div class="hero">
+        <img src="images/mumbai_hero.jpg" alt="Mumbai skyline" class="responsive" />
+        <div>
+          <p>Mumbai, the financial capital of India, is a melting pot of cultures, food and endless energy.
+             This interactive guide demos semantic HTML, media tags, tables, forms and accessibility features.
+          </p>
+          <p><strong>Tip:</strong> Replace images in the <code>images/</code> folder with your own photos to make this site yours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOURIST PLACES -->
+    <section id="places" class="card" aria-labelledby="places-heading">
+      <h2 id="places-heading">Top Tourist Places</h2>
+      <article>
+        <h3>1. Gateway of India</h3>
+        <p>The iconic arch built during the British era — a must-visit waterfront landmark.</p>
+        <ul>
+          <li>Located: Apollo Bandar, Colaba</li>
+          <li>Best time: Early morning or sunset</li>
+          <li>Nearby: Colaba Causeway, Taj Mahal Palace</li>
+        </ul>
+        <p><a href="#gallery" aria-describedby="gateway-desc">See photos</a></p>
+      </article>
+
+      <article>
+        <h3>2. Marine Drive</h3>
+        <p>The famous 3 km promenade — perfect for an evening walk and sea breeze.</p>
+      </article>
+
+      <article>
+        <h3>3. Chhatrapati Shivaji Maharaj Terminus (CSMT)</h3>
+        <p>UNESCO world heritage building — stunning Victorian Gothic architecture.</p>
+      </article>
+    </section>
+
+    <!-- RESTAURANTS -->
+    <section id="restaurants" class="card" aria-labelledby="restaurants-heading">
+      <h2 id="restaurants-heading">Popular Restaurants (Sample Table)</h2>
+      <p>Table below demonstrates the use of <code>&lt;table&gt;</code> for structured data.</p>
+      <table aria-describedby="restaurants-desc">
+        <caption id="restaurants-desc">Sample restaurant listings in Mumbai</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Cuisine</th>
+            <th scope="col">Neighborhood</th>
+            <th scope="col">Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Taj Mahal Palace (Sea View)</td>
+            <td>Multi-cuisine</td>
+            <td>Colaba</td>
+            <td>4.7</td>
+          </tr>
+          <tr>
+            <td>Britannia & Co.</td>
+            <td>Parsi</td>
+            <td>Ballard Estate</td>
+            <td>4.4</td>
+          </tr>
+          <tr>
+            <td>Bademiya</td>
+            <td>Street / Kebab</td>
+            <td>Colaba</td>
+            <td>4.3</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="card" aria-labelledby="map-heading">
+      <h2 id="map-heading">Mumbai Map</h2>
+      <p>Embedded map (replace coordinates or embed link with your own Google Maps iframe if you like).</p>
+      <div style="min-height:300px;border:1px solid #ddd;overflow:hidden;border-radius:8px">
+        <iframe
+          title="Mumbai map"
+          src="https://www.google.com/maps?q=Mumbai&output=embed"
+          width="100%" height="350" style="border:0;" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="card" aria-labelledby="events-heading">
+      <h2 id="events-heading">Upcoming Events (Example)</h2>
+      <ol>
+        <li>Kala Ghoda Arts Festival — Jan (annual)</li>
+        <li>Ganesh Chaturthi Celebrations — Sep (major local festival)</li>
+        <li>Mumbai Marathon — Jan</li>
+      </ol>
+      <h3>Event Details</h3>
+      <dl>
+        <dt>Kala Ghoda Arts Festival</dt>
+        <dd>Street festival showcasing art, music, workshops and food stalls across the Kala Ghoda precinct.</dd>
+        <dt>Ganesh Chaturthi</dt>
+        <dd>Colourful processions, community pandals and local events throughout the city.</dd>
+      </dl>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="card" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Photo Gallery</h2>
+      <p>Use <code>&lt;figure&gt;</code> with <code>&lt;figcaption&gt;</code> for accessible images.</p>
+      <div class="gallery">
+        <figure>
+          <img src="images/gateway.jpg" alt="Gateway of India" class="responsive" />
+          <figcaption>Gateway of India — Colaba</figcaption>
+        </figure>
+        <figure>
+          <img src="images/marine_drive.jpg" alt="Marine Drive at sunset" class="responsive" />
+          <figcaption>Marine Drive — Sunset</figcaption>
+        </figure>
+        <figure>
+          <img src="images/cst.jpg" alt="CSMT building" class="responsive" />
+          <figcaption>CSMT (Victorian Gothic)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TRANSPORT -->
+    <section id="transport" class="card" aria-labelledby="transport-heading">
+      <h2 id="transport-heading">City Transport Overview</h2>
+      <p>Basic transport table and quick facts.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Key Info</th>
+            <th>Typical Fare</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Local Trains</td>
+            <td>Backbone of commuting — Western, Central, Harbour lines</td>
+            <td>₹5–₹50</td>
+          </tr>
+          <tr>
+            <td>BEST Buses</td>
+            <td>Extensive bus network across the city</td>
+            <td>₹6–₹30</td>
+          </tr>
+          <tr>
+            <td>Metro</td>
+            <td>New metro connectivity in many corridors</td>
+            <td>₹10–₹60</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact / Feedback</h2>
+      <p>Demonstrates an HTML form with many input types. This form uses a dummy action — replace with your server endpoint if available.</p>
+      <form action="#" method="post" enctype="multipart/form-data" aria-describedby="contact-desc">
+        <p id="contact-desc">Send feedback or upload a photo from your Mumbai trip.</p>
+
+        <label for="name">Full name</label><br>
+        <input type="text" id="name" name="name" required placeholder="Your name"><br><br>
+
+        <label for="email">Email</label><br>
+        <input type="email" id="email" name="email" required placeholder="you@example.com"><br><br>
+
+        <label for="phone">Phone</label><br>
+        <input type="tel" id="phone" name="phone" placeholder="+91 9XXXXXXXXX"><br><br>
+
+        <label for="zone">City zone</label><br>
+        <select id="zone" name="zone">
+          <option>Colaba</option>
+          <option>South Mumbai</option>
+          <option>Western Suburbs</option>
+          <option>Central Suburbs</option>
+          <option>Thane</option>
+        </select><br><br>
+
+        <fieldset>
+          <legend>Interested in</legend>
+          <label><input type="checkbox" name="interest" value="food"> Food & Street Eats</label><br>
+          <label><input type="checkbox" name="interest" value="places"> Tourist Places</label><br>
+          <label><input type="checkbox" name="interest" value="events"> Events</label>
+        </fieldset><br>
+
+        <fieldset>
+          <legend>Contact method</legend>
+          <label><input type="radio" name="contact_method" value="email" checked> Email</label>
+          <label><input type="radio" name="contact_method" value="phone"> Phone</label>
+        </fieldset><br>
+
+        <label for="photo">Upload a photo</label><br>
+        <input type="file" id="photo" name="photo" accept="image/*"><br><br>
+
+        <label for="message">Message</label><br>
+        <textarea id="message" name="message" rows="4" cols="40" placeholder="Share your experience..."></textarea><br><br>
+
+        <button type="submit">Send Feedback</button>
+      </form>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card" aria-labelledby="about-heading">
+      <h2 id="about-heading">About This Project</h2>
+      <p>This single-file project demonstrates core HTML concepts: semantic tags, forms, tables, media embedding, accessibility attributes and basic responsive layout using CSS only inside the HTML file. It is intentionally implemented without JavaScript so you can focus on pure HTML skills.</p>
+      <p>Suggested next steps:</p>
+      <ul>
+        <li>Split CSS into <code>styles.css</code> and link externally.</li>
+        <li>Create separate HTML files for each section (multi-page site).</li>
+        <li>Host on GitHub Pages and replace placeholder images with real photos.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <p>Made with ♥ for Mumbai — replace images and tweak content to practise HTML skills.</p>
+      <p><small>© Mumbai IDC — Template</small></p>
+    </div>
+  </footer>
+
+</body>
+</html>
